@@ -64,12 +64,28 @@ local function pad(s, width)
   return s .. string.rep(" ", math.max(1, width - vim.fn.strdisplaywidth(s)))
 end
 
+-- Icons per issue type, so epics, stories, tasks and sub-tasks are told apart at a glance.
+local TYPE_ICONS = {
+  ["epic"] = "🟣",
+  ["story"] = "📗",
+  ["user story"] = "📗",
+  ["task"] = "✅",
+  ["sub-task"] = "🔹",
+  ["subtask"] = "🔹",
+  ["bug"] = "🐞",
+}
+
+local function type_label(issuetype)
+  local n = name(issuetype)
+  return (TYPE_ICONS[n:lower()] or "▫️") .. " " .. n
+end
+
 function M.search_line(issue)
   local f = issue.fields or {}
   return ("%s%s%s%s  (%s)"):format(
     pad(issue.key, 13),
     pad("[" .. name(f.status) .. "]", 16),
-    pad(name(f.issuetype), 11),
+    pad(type_label(f.issuetype), 14),
     f.summary or "",
     name(f.assignee, "Unassigned")
   )

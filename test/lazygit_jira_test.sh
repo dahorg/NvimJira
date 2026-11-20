@@ -59,8 +59,8 @@ good() { jenv JIRA_URL="$URL" JIRA_EMAIL=test@example.com JIRA_API_TOKEN=secret-
 : >"$TMP/requests.log"
 out=$(good "$BIN/lazygit-jira-tickets")
 expected=$(printf '%s\n' \
-  "PL-250       [In Progress]   Bug        Login fails on Safari  (Test User)" \
-  "PL-237       [Waiting]       Task       Follow up on security review  (Test User)" \
+  "PL-250       [In Progress]   🐞 Bug        Login fails on Safari  (Test User)" \
+  "PL-237       [Waiting]       ✅ Task       Follow up on security review  (Test User)" \
   "NONE  (no ticket)")
 [ "$out" = "$expected" ] && ok "lists tickets, then a no-ticket option" || not_ok "lists tickets, then a no-ticket option" "$out"
 
@@ -118,7 +118,7 @@ out=$(good LAZYGIT_BIN="$TMP/fake-lazygit" PATH=/usr/bin:/bin "$BIN/lazygit-jira
 expected=$(printf '%s\n' \
   "LG_CONFIG_FILE=$TMP/xdg/lazygit/config.yml,$ROOT/lazygit/jira-commit.yml" \
   "ARGS=-p somewhere" \
-  "PL-250       [In Progress]   Bug        Login fails on Safari  (Test User)")
+  "PL-250       [In Progress]   🐞 Bug        Login fails on Safari  (Test User)")
 [ "$out" = "$expected" ] \
   && ok "lazygit gets your config + jira-commit.yml, the args, and authenticated tickets on PATH" \
   || not_ok "lazygit gets your config + jira-commit.yml, the args, and authenticated tickets on PATH" "$out"
