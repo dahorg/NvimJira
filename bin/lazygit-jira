@@ -13,7 +13,7 @@ PATH=$ROOT/bin:$PATH
 export PATH
 
 if [ "$1" = "--check" ]; then
-  "$ROOT/bin/jira" whoami || exit 1
+  "$ROOT/bin/nvimjira" whoami || exit 1
   "$ROOT/bin/lazygit-jira-tickets" --strict
   exit
 fi

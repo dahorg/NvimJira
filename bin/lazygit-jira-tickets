@@ -10,11 +10,11 @@ DIR=$(dirname "$(readlink -f "$0")")
 # (some prefix them with emoji, e.g. "🔵In Progress"). Waiting is in this category too.
 jql=${LAZYGIT_JIRA_JQL:-'assignee = currentUser() AND statusCategory = "In Progress" ORDER BY updated DESC'}
 
-if out=$("$DIR/jira" search "$jql" --max 50 2>&1); then
+if out=$("$DIR/nvimjira" search "$jql" --max 50 2>&1); then
   echo 'NONE  (no ticket)'
   printf '%s\n' "$out" | grep -E '^[A-Z][A-Z0-9_]*-[0-9]+ '
 else
-  err=$(printf '%s\n' "$out" | tail -n 1 | sed 's/^jira: //')
+  err=$(printf '%s\n' "$out" | tail -n 1 | sed 's/^nvimjira: //')
   echo "NONE  (no ticket) - Jira lookup failed: $err"
   [ "$1" = "--strict" ] && exit 1
 fi

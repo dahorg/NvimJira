@@ -1,6 +1,6 @@
 # nvimjira
 
-A small Neovim plugin for Jira: read issues, search with JQL, create issues, comment and transition. Everything is also available as a `jira` CLI (built on the same Lua code), so scripts and AI agents like Claude Code can use it too.
+A small Neovim plugin for Jira: read issues, search with JQL, create issues, comment and transition. Everything is also available as an `nvimjira` CLI (built on the same Lua code), so scripts and AI agents like Claude Code can use it too.
 
 Requires Neovim 0.10+ and `curl`. Works with Jira Cloud (API v3) and Jira Server/Data Center (API v2).
 
@@ -36,10 +36,10 @@ To work on a local checkout, replace `"dahorg/NvimJira"` with `dir = "~/dev/nvim
 
 lazy.nvim calls `require("jira").setup(opts)` for you. `setup()` is optional, and every option can also come from environment variables.
 
-To get the `jira` CLI from the lazy install, link it onto your PATH:
+To get the `nvimjira` CLI from the lazy install, link it onto your PATH:
 
 ```sh
-ln -s ~/.local/share/nvim/lazy/NvimJira/bin/jira ~/.local/bin/jira
+ln -s ~/.local/share/nvim/lazy/NvimJira/bin/nvimjira ~/.local/bin/nvimjira
 ```
 
 ## Authentication
@@ -93,13 +93,13 @@ require("jira").setup({
 ## CLI (for scripts and AI agents)
 
 ```sh
-ln -s ~/dev/nvimjira/bin/jira ~/.local/bin/jira
-jira help
-jira view ABC-123
-jira search 'project = ABC AND updated >= -7d'
-jira create --project ABC --summary "Title" --description-file - < desc.md
-jira comment ABC-123 "Looks good"
-jira transition ABC-123 "Done"
+ln -s ~/dev/nvimjira/bin/nvimjira ~/.local/bin/nvimjira
+nvimjira help
+nvimjira view ABC-123
+nvimjira search 'project = ABC AND updated >= -7d'
+nvimjira create --project ABC --summary "Title" --description-file - < desc.md
+nvimjira comment ABC-123 "Looks good"
+nvimjira transition ABC-123 "Done"
 ```
 
 Add `--json` to any command for the raw API response.
@@ -175,4 +175,4 @@ test/lazygit_jira_test.sh          # offline, against a fake Jira server
 test/lazygit_jira_test.sh --live   # also checks your real credentials
 ```
 
-The offline tests run the real `jira` CLI against `test/fake_jira.py`, which only accepts the expected Basic auth header. They cover the ticket list, the auth sources (env vars, `JIRA_API_TOKEN_CMD` and the config file), error handling and the environment lazygit is started with. They also drive a real lazygit in tmux to check the commit messages; that part is skipped if `tmux` or `lazygit` is missing. Requires `python3`.
+The offline tests run the real `nvimjira` CLI against `test/fake_jira.py`, which only accepts the expected Basic auth header. They cover the ticket list, the auth sources (env vars, `JIRA_API_TOKEN_CMD` and the config file), error handling and the environment lazygit is started with. They also drive a real lazygit in tmux to check the commit messages; that part is skipped if `tmux` or `lazygit` is missing. Requires `python3`.

@@ -1,4 +1,4 @@
--- Command-line entry point, run via `nvim -l` (see bin/jira).
+-- Command-line entry point, run via `nvim -l` (see bin/nvimjira).
 -- Designed for scripts and AI agents: plain-text output on stdout, errors on stderr, exit code 1 on failure.
 
 local root = vim.fn.fnamemodify(debug.getinfo(1, "S").source:sub(2), ":p:h:h:h")
@@ -9,7 +9,7 @@ local config = require("jira.config")
 local format = require("jira.format")
 
 local USAGE = [[
-Usage: jira <command> [args] [--json]
+Usage: nvimjira <command> [args] [--json]
 
   whoami                               Show the authenticated user
   view KEY                             Show an issue with description and comments
@@ -33,7 +33,7 @@ local function out(s)
 end
 
 local function die(msg)
-  io.stderr:write("jira: ", msg, "\n")
+  io.stderr:write("nvimjira: ", msg, "\n")
   os.exit(1)
 end
 
@@ -105,7 +105,7 @@ end
 function commands.search(pos, flags)
   local jql = table.concat(pos, " ")
   if jql == "" then
-    die('usage: jira search "JQL"')
+    die('usage: nvimjira search "JQL"')
   end
   local res = check(api.search(jql, tonumber(flags.max)))
   if flags.json then
